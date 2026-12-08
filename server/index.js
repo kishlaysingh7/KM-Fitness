@@ -4,6 +4,23 @@ import { fileURLToPath } from 'node:url';
 import { createApp } from './app.js';
 import { openDatabase } from './db.js';
 import { DEFAULT_BACKUP_DIR, startDailyBackups } from './backups.js';
+//CROS
+const cors = require("cors");
+
+const corsOptions = {
+  origin: [
+    "https://kishlaysingh7.github.io"
+  ],
+  methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+  allowedHeaders: [
+    "Content-Type",
+    "Authorization",
+    "X-Requested-With",
+    "X-API-Key"
+  ]
+};
+
+app.use(cors(corsOptions));
 
 // Railway sets RAILWAY_ENVIRONMENT, and RAILWAY_VOLUME_MOUNT_PATH once a volume is attached.
 const onRailway = Boolean(process.env.RAILWAY_ENVIRONMENT);
