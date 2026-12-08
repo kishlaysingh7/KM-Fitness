@@ -1,0 +1,15 @@
+node_modules
+dist
+.impeccable/mocks
+.impeccable/review
+.impeccable/seed2.txt
+.impeccable/decision-payload*.json
+.impeccable/brief-body.md
+server/data
+server/backups
+
+.env
+*.db
+*.db-wal
+*.db-shm
+*.log
