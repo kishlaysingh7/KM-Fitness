@@ -44,21 +44,25 @@ function readCookie(req, name) {
   return undefined;
 }
 
-function setSessionCookie(res, token, secure) {
-  const parts = [`${COOKIE}=${token}`, 'HttpOnly', 'SameSite=Strict', 'Path=/', `Max-Age=${SESSION_HOURS * 3600}`];
-  if (secure) parts.push('Secure');
-  res.append('Set-Cookie', parts.join('; '));
+// mode: 'cross' when the web app is on another site (GitHub Pages), 'secure' for HTTPS on one address, else 'plain'.
+function cookieAttrs(mode) {
+  if (mode === 'cross') return 'SameSite=None; Secure';
+  return mode === 'secure' ? 'SameSite=Strict; Secure' : 'SameSite=Strict';
 }
 
-function clearSessionCookie(res, secure) {
-  res.append('Set-Cookie', `${COOKIE}=; HttpOnly; SameSite=Strict; Path=/; Max-Age=0${secure ? '; Secure' : ''}`);
+function setSessionCookie(res, token, mode) {
+  res.append('Set-Cookie', `${COOKIE}=${token}; HttpOnly; ${cookieAttrs(mode)}; Path=/; Max-Age=${SESSION_HOURS * 3600}`);
+}
+
+function clearSessionCookie(res, mode) {
+  res.append('Set-Cookie', `${COOKIE}=; HttpOnly; ${cookieAttrs(mode)}; Path=/; Max-Age=0`);
 }
 
 // Creates a session for the user and sends its token back in a cookie.
-function startSession(db, res, user, secure) {
+function startSession(db, res, user, mode) {
   const token = newSessionToken();
   repo.insertSession(db, hashToken(token), user.id, Date.now() + SESSION_HOURS * 3600 * 1000);
-  setSessionCookie(res, token, secure);
+  setSessionCookie(res, token, mode);
 }
 
 // Returns { user } for a live session, { idle: minutes } when an owner session was left unused too long, or {}.
@@ -143,10 +147,33 @@ function checkNewAccount(body) {
   return { username, errors };
 }
 
-export function createApp({ db, staticDir, secureCookies = false, trustProxy = false, now = () => todayISO(), backupDir }) {
+export function createApp({ db, staticDir, secureCookies = false, trustProxy = false, now = () => todayISO(), backupDir, allowedOrigins = [] }) {
+  const cookieMode = allowedOrigins.length ? 'cross' : secureCookies ? 'secure' : 'plain';
   const app = express();
   app.disable('x-powered-by');
   app.set('trust proxy', trustProxy);
+
+  // A web app hosted on another site (GitHub Pages) may call the API with its cookie. Only the listed
+  // origins get CORS headers; the X-Requested-With check below still needs a preflight that only they pass.
+  if (allowedOrigins.length) {
+    app.use((req, res, next) => {
+      res.append('Vary', 'Origin');
+      const origin = req.get('origin');
+      if (!origin || !allowedOrigins.includes(origin)) return next();
+      res.set({
+        'Access-Control-Allow-Origin': origin,
+        'Access-Control-Allow-Credentials': 'true',
+        'Access-Control-Expose-Headers': 'Content-Disposition',
+      });
+      if (req.method !== 'OPTIONS') return next();
+      res.set({
+        'Access-Control-Allow-Methods': 'GET, POST, PUT, PATCH, DELETE',
+        'Access-Control-Allow-Headers': 'Content-Type, X-Requested-With',
+        'Access-Control-Max-Age': '600',
+      });
+      res.status(204).end();
+    });
+  }
   app.use(helmet({
     contentSecurityPolicy: {
       directives: {
@@ -190,7 +217,7 @@ export function createApp({ db, staticDir, secureCookies = false, trustProxy = f
     if (Object.keys(errors).length) throw validationError(errors);
     const id = repo.insertUser(db, { username, passwordHash: hashPassword(req.body.password), role: 'owner' });
     const user = { id, username, role: 'owner' };
-    startSession(db, res, user, secureCookies);
+    startSession(db, res, user, cookieMode);
     res.status(201).json({ user: publicUser(user) });
   });
 
@@ -202,14 +229,14 @@ export function createApp({ db, staticDir, secureCookies = false, trustProxy = f
     if (!row) verifyPassword(password, DUMMY_HASH);
     const ok = Boolean(row) && verifyPassword(password, row.password_hash);
     if (!ok) throw new HttpError(401, 'Wrong username or password.');
-    startSession(db, res, row, secureCookies);
+    startSession(db, res, row, cookieMode);
     res.json({ user: publicUser(row) });
   });
 
   auth.post('/logout', (req, res) => {
     const token = readCookie(req, COOKIE);
     if (token) repo.deleteSession(db, hashToken(token));
-    clearSessionCookie(res, secureCookies);
+    clearSessionCookie(res, cookieMode);
     res.status(204).end();
   });
 
@@ -807,7 +834,7 @@ export function createApp({ db, staticDir, secureCookies = false, trustProxy = f
     if (!verifyPassword(String(current ?? ''), row.password_hash)) throw validationError({ current: 'The current password is wrong.' });
     if (!validPassword(newPassword)) throw validationError({ newPassword: 'Use at least 8 characters.' });
     repo.setPasswordHash(db, req.user.id, hashPassword(newPassword));
-    startSession(db, res, req.user, secureCookies);
+    startSession(db, res, req.user, cookieMode);
     res.status(204).end();
   });
 

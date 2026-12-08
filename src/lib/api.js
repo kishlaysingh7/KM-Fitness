@@ -3,6 +3,12 @@
 // requests forged by other websites.
 export const SIGNED_OUT_EVENT = 'gym:signed-out';
 
+// Empty when the web app and the API share one address. A web app hosted elsewhere (GitHub Pages)
+// is built with VITE_API_URL set to the server, e.g. https://km-fitness.example.com.
+export const API_BASE = String(import.meta.env?.VITE_API_URL ?? '').replace(/\/+$/, '');
+export const apiUrl = (path) => `${API_BASE}/api${path}`;
+export const CREDENTIALS = API_BASE ? 'include' : 'same-origin';
+
 export class ApiError extends Error {
   constructor(message, status = 0, errors = null) {
     super(message);
@@ -14,10 +20,10 @@ export class ApiError extends Error {
 export async function api(method, path, body) {
   let res;
   try {
-    res = await fetch(`/api${path}`, {
+    res = await fetch(apiUrl(path), {
       method,
       headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'gym-web' },
-      credentials: 'same-origin',
+      credentials: CREDENTIALS,
       body: body === undefined ? undefined : JSON.stringify(body),
     });
   } catch {

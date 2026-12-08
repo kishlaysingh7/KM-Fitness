@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { ApiError, SIGNED_OUT_EVENT, api } from './api.js';
+import { ApiError, CREDENTIALS, SIGNED_OUT_EVENT, api, apiUrl } from './api.js';
 
 const CHANGED = 'gym:backup-changed';
 // After this many days without a downloaded copy, the owner is reminded.
@@ -19,7 +19,7 @@ export const backupWhen = (iso) => new Date(iso).toLocaleString('en-IN', {
 export async function downloadBackup() {
   let res;
   try {
-    res = await fetch('/api/backup/download', { credentials: 'same-origin' });
+    res = await fetch(apiUrl('/backup/download'), { credentials: CREDENTIALS });
   } catch {
     throw new ApiError('Could not reach the server. Check your connection, or that the server is running.');
   }

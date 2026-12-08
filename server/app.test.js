@@ -565,3 +565,31 @@ describe('monthly report API', () => {
     expect(res.body.report.dues.list.some((d) => d.member_id === m.member_id)).toBe(true);
   });
 });
+
+describe('web app on another site (GitHub Pages)', () => {
+  it('answers CORS only for allowed origins and uses a cross-site cookie', async () => {
+    const pages = 'https://kishlaysingh7.github.io';
+    const app = createApp({ db: openDatabase(':memory:'), allowedOrigins: [pages] });
+    const srv = createServer(app);
+    await new Promise((resolve) => srv.listen(0, '127.0.0.1', resolve));
+    const url = `http://127.0.0.1:${srv.address().port}/api`;
+    try {
+      const pre = await fetch(`${url}/auth/setup`, { method: 'OPTIONS', headers: { Origin: pages, 'Access-Control-Request-Method': 'POST' } });
+      expect(pre.status).toBe(204);
+      expect(pre.headers.get('access-control-allow-origin')).toBe(pages);
+      expect(pre.headers.get('access-control-allow-headers')).toMatch(/X-Requested-With/);
+      const other = await fetch(`${url}/auth/status`, { headers: { Origin: 'https://evil.example' } });
+      expect(other.headers.get('access-control-allow-origin')).toBeNull();
+      const setup = await fetch(`${url}/auth/setup`, {
+        method: 'POST',
+        headers: { Origin: pages, 'Content-Type': 'application/json', 'X-Requested-With': 'gym-web' },
+        body: JSON.stringify(OWNER),
+      });
+      expect(setup.headers.get('access-control-allow-credentials')).toBe('true');
+      expect(setup.headers.get('set-cookie')).toMatch(/SameSite=None; Secure/);
+    } finally {
+      srv.closeAllConnections();
+      await new Promise((resolve) => srv.close(resolve));
+    }
+  });
+});

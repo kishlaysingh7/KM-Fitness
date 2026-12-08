@@ -50,6 +50,7 @@ The first time you open the app it shows **Create the owner account**. Pick a us
 | `GYM_DB_PATH` | `server/data/gym.db` | Where the SQLite database file is kept. |
 | `PORT` | `3001` | Port for the server. |
 | `GYM_BACKUP_DIR` | `server/backups` | Where the daily backups are saved. |
+| `ALLOWED_ORIGINS` | none | Comma-separated web app addresses on other sites that may use the API, e.g. `https://kishlaysingh7.github.io`. |
 | `NODE_ENV` | none | Set to `production` to serve the built web app from `dist/` and mark the session cookie `Secure`. |
 | `TRUST_PROXY` | none | Set to `1` when the server sits behind a reverse proxy or load balancer, so the sign-in limit sees real client addresses. |
 
@@ -88,6 +89,15 @@ On Railway the server switches to production mode and trusts Railway's proxy by 
 **Updates:** every `git push` to `main` redeploys. The volume, and so the data, is kept. Download a backup before big changes anyway.
 
 **Running it on your own machine instead:** `npm run build`, then `NODE_ENV=production npm start` on a host with Node.js 22.13+, behind HTTPS, with `TRUST_PROXY=1` if a reverse proxy is in front.
+## Frontend on GitHub Pages
+
+`.github/workflows/pages.yml` publishes the web app (frontend only) to `https://<user>.github.io/<repository>/` on every push to `main`, after the tests pass.
+
+1. **Turn Pages on (once):** repository Settings → Pages → Source: **GitHub Actions**.
+2. **Point it at the server:** Settings → Secrets and variables → Actions → Variables → New variable `API_URL` = the server's HTTPS address (no `/api` at the end), then re-run the workflow (Actions → Deploy web app to GitHub Pages → Run workflow).
+3. **Let the server accept it:** on the server set `ALLOWED_ORIGINS=https://<user>.github.io` (no path). The server then answers that site's requests and switches the sign-in cookie to `SameSite=None; Secure`.
+
+The page only works while a server is running and reachable over **HTTPS**; without one it shows "Can't reach the server". The server can be Railway, any Node host with a disk, or the gym's own computer behind a Cloudflare Tunnel. Because the cookie now crosses sites, browsers that block third-party cookies (Safari, Brave, and Chrome or Firefox with strict tracking protection) will not stay signed in. Serving the app and API from one address (see above) avoids that.
 ## Business rules
 
 - **Expiry:** `start_date + plan months`. Month-end safe: 31 Jan + 1 month = 28 Feb.

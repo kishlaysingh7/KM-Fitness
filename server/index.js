@@ -28,6 +28,8 @@ const app = createApp({
   // Behind a proxy (Railway, or TRUST_PROXY=1), so the sign-in limit sees real client addresses.
   trustProxy: process.env.TRUST_PROXY === '1' || onRailway,
   backupDir: DEFAULT_BACKUP_DIR,
+  // Web app addresses on other sites allowed to use this API, e.g. https://kishlaysingh7.github.io
+  allowedOrigins: String(process.env.ALLOWED_ORIGINS ?? '').split(',').map((o) => o.trim().replace(/\/+$/, '')).filter(Boolean),
 });
 startDailyBackups(db, DEFAULT_BACKUP_DIR);
 

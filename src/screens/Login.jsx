@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Eye, EyeOff, RefreshCw } from 'lucide-react';
-import { api } from '../lib/api.js';
+import { API_BASE, api } from '../lib/api.js';
 import { Button, Field } from '../components/ui.jsx';
 
 // Same rule as the server. The server stays the judge; this only saves a round trip.
@@ -65,6 +65,10 @@ export function LoginOffline({ detail, onRetry }) {
       <Head title="Can’t reach the server">
         Check that the server is running and that you are online, then try again.
       </Head>
+      {API_BASE ? <p className="form-meta signin-detail">Server: {API_BASE}</p>
+        : import.meta.env?.PROD && location.hostname.endsWith('github.io') && (
+          <p className="form-meta signin-detail">This copy of the app was built without a server address. Set the API_URL variable in the GitHub repository and publish again.</p>
+        )}
       {detail && <p className="form-meta signin-detail">{detail}</p>}
       <Button variant="primary" className="signin-submit" icon={RefreshCw} onClick={retry} disabled={busy}>
         {busy ? 'Trying…' : 'Try again'}
