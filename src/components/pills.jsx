@@ -9,6 +9,7 @@ export function DaysPill({ member, today }) {
   return <Pill tone={tone}>{d < 0 ? `Expired ${describeDaysLeft(d)}` : describeDaysLeft(d)}</Pill>;
 }
 
-export function PaymentPill({ status }) {
+export function PaymentPill({ status, expired = false }) {
+  if (status === 'Paid' && expired) return <Pill tone="bad">Renewal due</Pill>;
   return status === 'Paid' ? <Pill tone="good">Paid</Pill> : <Pill tone="warn">Pending</Pill>;
 }

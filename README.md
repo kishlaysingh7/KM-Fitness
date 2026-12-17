@@ -153,3 +153,11 @@ server/index.js        starts the server
 server/backup.js       database backup
 server/app.test.js     API tests
 ```
+
+## Setup code (recommended when deployed)
+
+Set the environment variable `SETUP_TOKEN` to any secret text before the first visit. The "Create the owner account" screen will then ask for it, so nobody else can claim the owner account.
+
+## Editing the styles
+
+Styles are in `src/styles/`. `index.css` lists every file and what it contains. To change colors or the font for the whole app, edit `tokens.css`.

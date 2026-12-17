@@ -1,0 +1,132 @@
+/* Top bar, tabs, page container, notices. */
+
+/* Shell */
+.topbar {
+  background: var(--indigo);
+  color: #fff;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+.topbar-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  height: 68px;
+  padding: 0 var(--s6);
+  display: flex;
+  align-items: center;
+  gap: var(--s5);
+}
+.brand {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 1.375rem;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 260px;
+}
+.tabs {
+  display: flex;
+  gap: var(--s1);
+  height: 100%;
+}
+.tabs a {
+  color: var(--on-indigo-2);
+  text-decoration: none;
+  font-weight: 500;
+  padding: 0 var(--s3);
+  display: flex;
+  align-items: center;
+  border-bottom: 3px solid transparent;
+  border-top: 3px solid transparent;
+  transition: color 0.18s var(--ease);
+}
+.tabs a:hover {
+  color: #fff;
+}
+.tabs a.on {
+  color: #fff;
+  border-bottom-color: #fff;
+}
+.tabs a:focus-visible {
+  outline-color: #fff;
+  outline-offset: -4px;
+}
+.topbar .cta {
+  margin-left: auto;
+}
+.topbar .settings-link {
+  display: none;
+}
+
+.main {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: var(--s6) var(--s6) var(--s7);
+}
+.page-head {
+  margin-bottom: var(--s5);
+}
+.page-head h1 {
+  font-size: 1.75rem;
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.notice {
+  background: var(--indigo-50);
+  color: var(--ink-2);
+  border-radius: var(--r-ctl);
+  padding: var(--s3) var(--s4);
+  margin-bottom: var(--s5);
+  font-size: 0.9375rem;
+}
+.notice-warn {
+  background: var(--amber-50);
+  color: var(--amber-ink);
+}
+.backup-nag {
+  display: flex;
+  align-items: center;
+  gap: var(--s3) var(--s4);
+  flex-wrap: wrap;
+}
+.backup-nag p {
+  flex: 1 1 32ch;
+  max-width: 75ch;
+}
+.backup-facts {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 var(--s4);
+  display: grid;
+  gap: var(--s1);
+  color: var(--ink-2);
+  max-width: 75ch;
+}
+.backup-facts strong {
+  font-weight: 600;
+  color: var(--ink);
+}
+.import-report h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: var(--s2);
+}
+.import-report ul {
+  margin: 0;
+  padding-left: 1.25em;
+  display: grid;
+  gap: var(--s2);
+  color: var(--ink-2);
+}
+.bottombar {
+  display: none;
+}
+.stack {
+  display: grid;
+  gap: var(--s5);
+}

@@ -2,7 +2,7 @@ import { addDays, addMonths, todayISO } from './dates.js';
 import { DEFAULT_PLANS } from './members.js';
 
 export const DEFAULT_SETTINGS = {
-  gymName: 'My Gym',
+  gymName: 'KM Fitness',
   ownerPhone: '',
   ownerEmail: '',
   plans: DEFAULT_PLANS,

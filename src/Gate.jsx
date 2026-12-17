@@ -20,6 +20,7 @@ export default function Gate() {
         phase: status.user ? 'in' : 'out',
         user: status.user,
         setupRequired: status.setupRequired,
+        setupTokenRequired: status.setupTokenRequired,
         gymName: status.gymName || a.gymName,
         notice: status.notice || a.notice,
         error: '',
@@ -58,6 +59,7 @@ export default function Gate() {
     return (
       <Login
         setupRequired={auth.setupRequired}
+        setupTokenRequired={auth.setupTokenRequired}
         gymName={auth.gymName}
         notice={auth.notice}
         onRecheck={refresh}

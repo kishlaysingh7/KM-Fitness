@@ -1,0 +1,48 @@
+/* Reminders screen. */
+
+/* Reminders */
+.rem-list li {
+  display: grid;
+  grid-template-columns: 1fr auto 220px;
+  gap: var(--s4);
+  align-items: center;
+  padding: var(--s3) var(--s5);
+  border-top: 1px solid var(--line);
+}
+.rem-list li.done .rem-who {
+  opacity: 0.6;
+}
+.rem-who strong {
+  font-weight: 600;
+}
+.rem-act {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: var(--s2);
+}
+.rem-state {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ink-3);
+  font-weight: 500;
+  font-size: 0.9375rem;
+  white-space: nowrap;
+}
+.rem-state.ok {
+  color: var(--green-ink);
+}
+.bubble-wrap {
+  padding: var(--s2) var(--s5) var(--s4);
+  background: var(--surface);
+}
+.bubble {
+  background: #dcf8c6;
+  color: #111b21;
+  border-radius: 12px 12px 12px 2px;
+  padding: var(--s3) var(--s4);
+  max-width: 60ch;
+  white-space: pre-wrap;
+  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.08);
+}

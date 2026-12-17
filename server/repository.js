@@ -173,6 +173,15 @@ export function listAudit(db, { before = Number.MAX_SAFE_INTEGER, limit = 100, u
     : db.prepare('SELECT * FROM audit WHERE id < ? ORDER BY id DESC LIMIT ?').all(before, limit);
 }
 
+export function hasData(db) {
+  return Boolean(db.prepare('SELECT EXISTS (SELECT 1 FROM members) OR EXISTS (SELECT 1 FROM payments) AS n').get().n);
+}
+
+// A voided payment frees its reference, so a payment entered wrongly can be entered again.
+export function referenceUsed(db, reference) {
+  return Boolean(db.prepare("SELECT 1 FROM payments WHERE lower(reference) = lower(?) AND voided_at = '' LIMIT 1").get(reference));
+}
+
 // Replaces every member and payment, e.g. when loading sample data or clearing everything.
 export function replaceMembers(db, members) {
   withTransaction(db, () => {

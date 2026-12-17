@@ -89,8 +89,8 @@ function validate(form, setup) {
 }
 
 // First run: creates the owner account. Later: signs staff and owners in.
-export default function Login({ setupRequired, gymName, notice, onSignedIn, onRecheck }) {
-  const [form, setForm] = useState({ username: '', password: '', confirm: '' });
+export default function Login({ setupRequired, setupTokenRequired, gymName, notice, onSignedIn, onRecheck }) {
+  const [form, setForm] = useState({ username: '', password: '', confirm: '', setup_token: '' });
   const [errors, setErrors] = useState({});
   const [message, setMessage] = useState('');
   const [busy, setBusy] = useState(false);
@@ -131,6 +131,7 @@ export default function Login({ setupRequired, gymName, notice, onSignedIn, onRe
       const res = await api('POST', setupRequired ? '/auth/setup' : '/auth/login', {
         username: form.username,
         password: form.password,
+        ...(setupRequired ? { setup_token: form.setup_token } : {}),
       });
       onSignedIn(res.user);
     } catch (err) {
@@ -183,6 +184,12 @@ export default function Login({ setupRequired, gymName, notice, onSignedIn, onRe
           <Field label="Confirm password" htmlFor="l-confirm" error={errors.confirm}>
             <input id="l-confirm" name="confirm" ref={confirmRef} type={passwordType} value={form.confirm} onChange={set('confirm')}
               autoComplete="new-password" aria-invalid={invalid('confirm')} />
+          </Field>
+        )}
+        {setupRequired && setupTokenRequired && (
+          <Field label="Setup code" htmlFor="l-token" error={errors.setup_token} hint="The SETUP_TOKEN value set on the server.">
+            <input id="l-token" name="setup_token" type="password" value={form.setup_token} onChange={set('setup_token')}
+              autoComplete="off" aria-invalid={invalid('setup_token')} />
           </Field>
         )}
         {message && <p className="form-error" role="alert">{message}</p>}

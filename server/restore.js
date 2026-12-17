@@ -3,11 +3,8 @@
 // The current database is backed up first, so a restore can itself be undone.
 import { copyFileSync, existsSync, rmSync } from 'node:fs';
 import { DatabaseSync } from 'node:sqlite';
-import { fileURLToPath } from 'node:url';
 import { openDatabase } from './db.js';
-import { DEFAULT_BACKUP_DIR, writeBackup } from './backups.js';
-
-const dbPath = process.env.GYM_DB_PATH || fileURLToPath(new URL('./data/gym.db', import.meta.url));
+import { DEFAULT_BACKUP_DIR, DEFAULT_DB_PATH as dbPath, writeBackup } from './backups.js';
 
 async function restore(source) {
   if (!source || !existsSync(source)) return 'Give the backup file to restore, e.g. npm run restore -- server/backups/gym-....db';

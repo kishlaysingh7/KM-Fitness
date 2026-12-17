@@ -1,0 +1,69 @@
+/* Search box and filter chips. */
+
+/* Toolbar */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s3);
+  padding: 0 var(--s5) var(--s4);
+}
+.search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--line-2);
+  border-radius: var(--r-ctl);
+  color: var(--ink-3);
+  min-width: 280px;
+  flex: 0 1 360px;
+}
+.search:focus-within {
+  border-color: var(--indigo);
+  box-shadow: 0 0 0 3px var(--indigo-50);
+}
+.search input {
+  border: 0;
+  outline: 0;
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  color: var(--ink);
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.chip {
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line-2);
+  background: var(--surface);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  color: var(--ink-2);
+  cursor: pointer;
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+}
+.chip .num {
+  color: var(--ink-3);
+  font-weight: 500;
+}
+.chip:hover {
+  border-color: var(--indigo-100);
+  background: var(--indigo-50);
+}
+.chip.on {
+  background: var(--indigo);
+  border-color: var(--indigo);
+  color: #fff;
+}
+.chip.on .num {
+  color: var(--on-indigo-2);
+}

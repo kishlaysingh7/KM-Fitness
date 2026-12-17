@@ -1,0 +1,27 @@
+/* Status pills: Paid, Pending, Expired. */
+
+/* Pills */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  height: 26px;
+  padding: 0 10px;
+  border-radius: 999px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  background: var(--indigo-50);
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+.pill-good {
+  background: var(--green-50);
+  color: var(--green-ink);
+}
+.pill-warn {
+  background: var(--amber-50);
+  color: var(--amber-ink);
+}
+.pill-bad {
+  background: var(--red-50);
+  color: var(--red-ink);
+}

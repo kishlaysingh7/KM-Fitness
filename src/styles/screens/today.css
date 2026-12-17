@@ -1,0 +1,71 @@
+/* The 4 number cards on the Today screen. */
+
+/* Count strip */
+.counts {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  background: var(--surface);
+  border-radius: var(--r-card);
+  box-shadow: var(--shadow);
+  margin-bottom: var(--s5);
+  overflow: hidden;
+}
+.count {
+  text-align: left;
+  border: 0;
+  background: transparent;
+  padding: var(--s4) var(--s5) var(--s5);
+  cursor: pointer;
+  display: grid;
+  gap: 2px;
+  align-content: start;
+  position: relative;
+  transition: background-color 0.18s var(--ease);
+}
+.count + .count {
+  box-shadow: inset 1px 0 0 var(--line);
+}
+.count:hover {
+  background: #faf9fe;
+}
+.count::after {
+  content: "";
+  position: absolute;
+  left: var(--s5);
+  right: var(--s5);
+  bottom: 0;
+  height: 3px;
+  border-radius: 3px 3px 0 0;
+  background: var(--indigo);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.25s var(--ease);
+}
+.count.on::after {
+  transform: scaleX(1);
+}
+.count.on {
+  background: #faf9fe;
+}
+.count-label {
+  font-size: 0.9375rem;
+  color: var(--ink-2);
+  font-weight: 500;
+}
+.count-value {
+  font-size: 2.75rem;
+  line-height: 1.1;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.count.warn .count-value {
+  color: var(--amber-ink);
+}
+.count.bad .count-value {
+  color: var(--red-ink);
+}
+.count-sub {
+  font-size: 0.875rem;
+  color: var(--ink-3);
+}
