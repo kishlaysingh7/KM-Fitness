@@ -1,0 +1,28 @@
+/* What changes when printing an invoice. */
+
+@media print {
+  .topbar,
+  .bottombar,
+  .page-head,
+  .notice,
+  .invoice-actions,
+  .toasts,
+  .skip {
+    display: none !important;
+  }
+  body,
+  :root {
+    background: #fff;
+  }
+  .main {
+    padding: 0;
+    max-width: none;
+  }
+  .invoice {
+    box-shadow: none;
+    padding: 0;
+  }
+  .invoice-wrap {
+    max-width: none;
+  }
+}

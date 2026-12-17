@@ -4,7 +4,7 @@ import rateLimit from 'express-rate-limit';
 import { addDays, addMonths, firstOfMonth, isISODate, todayISO } from '../src/lib/dates.js';
 import { sampleMembers } from '../src/lib/defaults.js';
 import {
-  balanceDue, buildMember, chargeOf, computePayment, dailyReport, discountGiven, extraPaid, financialYear, hasConsent, isValidPhone,
+  balanceDue, buildMember, chargeOf, computePayment, coveredByCredit, dailyReport, discountGiven, extraPaid, financialYear, hasConsent, isValidPhone,
   isValidUpiId, maxDiscount, newMemberId, normalizePhone, normalizeSource, planMonths, reminderCandidates, validateMemberForm, withFeeChange,
 } from '../src/lib/members.js';
 import {
@@ -13,6 +13,7 @@ import {
 import * as repo from './repository.js';
 import { isMonth, monthStart, monthlyReport } from '../src/lib/reports.js';
 import { KEEP_BACKUPS, copyDatabase, listBackups } from './backups.js';
+import { createHash, timingSafeEqual } from 'node:crypto';
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -135,6 +136,8 @@ function normalizeImportRow(row, existingIds) {
 // Used when someone signs in with a username that does not exist, so the response takes as long as a real check.
 const DUMMY_HASH = hashPassword('not-a-real-password');
 
+const sha = (value) => createHash('sha256').update(String(value ?? '')).digest();
+
 function publicUser(user) {
   return { id: user.id, username: user.username, role: user.role };
 }
@@ -147,7 +150,7 @@ function checkNewAccount(body) {
   return { username, errors };
 }
 
-export function createApp({ db, staticDir, secureCookies = false, trustProxy = false, now = () => todayISO(), backupDir, allowedOrigins = [] }) {
+export function createApp({ db, staticDir, secureCookies = false, trustProxy = false, now = () => todayISO(), backupDir, allowedOrigins = [], setupToken = '' }) {
   const cookieMode = allowedOrigins.length ? 'cross' : secureCookies ? 'secure' : 'plain';
   const app = express();
   app.disable('x-powered-by');
@@ -204,6 +207,7 @@ export function createApp({ db, staticDir, secureCookies = false, trustProxy = f
     const { user, idle } = readSession(db, req);
     res.json({
       setupRequired: repo.countUsers(db) === 0,
+      setupTokenRequired: Boolean(setupToken),
       gymName: repo.getSettings(db).gymName,
       user: user ? publicUser(user) : null,
       ...(idle ? { notice: idleMessage(idle) } : {}),
@@ -214,6 +218,7 @@ export function createApp({ db, staticDir, secureCookies = false, trustProxy = f
   auth.post('/setup', loginLimit, (req, res) => {
     if (repo.countUsers(db) > 0) throw new HttpError(409, 'An account already exists. Sign in instead.');
     const { username, errors } = checkNewAccount(req.body ?? {});
+    if (setupToken && !timingSafeEqual(sha(req.body?.setup_token), sha(setupToken))) errors.setup_token = 'That setup code is not right.';
     if (Object.keys(errors).length) throw validationError(errors);
     const id = repo.insertUser(db, { username, passwordHash: hashPassword(req.body.password), role: 'owner' });
     const user = { id, username, role: 'owner' };
@@ -462,6 +467,9 @@ export function createApp({ db, staticDir, secureCookies = false, trustProxy = f
   // Sample data and clearing ------------------------------------------------
 
   api.post('/admin/sample', requireOwner, (req, res) => {
+    if (repo.hasData(db)) {
+      throw new HttpError(409, 'Sample members can only be loaded into an empty app, so they never replace your real members and payments.');
+    }
     repo.replaceMembers(db, sampleMembers(now()));
     repo.setMeta(db, 'isSample', true);
     log(req, 'data.sample', '', 'Replaced all members and payments with sample data');
@@ -489,7 +497,8 @@ export function createApp({ db, staticDir, secureCookies = false, trustProxy = f
     const today = now();
 
     const errors = {};
-    if (!(amount > 0)) errors.amount = 'Enter the amount received.';
+    const creditOnly = body.amount !== '' && body.amount != null && amount === 0 && coveredByCredit(row, today, discount);
+    if (!(Number.isFinite(amount) && (amount > 0 || creditOnly))) errors.amount = 'Enter the amount received.';
     if (!MODES.includes(mode)) errors.mode = `Use one of: ${MODES.join(', ')}.`;
     if (mode === 'Razorpay' && !ref) errors.ref = 'Send the Razorpay payment link ID (starts with plink_).';
     if (!Number.isFinite(discount) || discount < 0) errors.discount = 'Enter the discount in rupees, or 0.';
@@ -503,6 +512,10 @@ export function createApp({ db, staticDir, secureCookies = false, trustProxy = f
         : capError;
     }
     if (Object.keys(errors).length) throw validationError(errors);
+
+    if (ref && (mode === 'UPI' || mode === 'Razorpay') && repo.referenceUsed(db, ref)) {
+      throw new HttpError(409, `Payment ${ref} was already recorded. Check the Payments screen.`);
+    }
 
     const reference = ref || `manual-${Date.now()}`;
     const update = computePayment(row, reference, today, amount, { discount });

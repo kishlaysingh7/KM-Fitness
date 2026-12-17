@@ -302,6 +302,7 @@ describe('startup, import and sample data', () => {
   });
 
   it('loads sample members and clears everything', async () => {
+    await api('POST', '/admin/clear');
     const sample = await api('POST', '/admin/sample');
     expect(sample.body.members.length).toBeGreaterThan(0);
     const boot = await api('GET', '/bootstrap');
@@ -592,4 +593,57 @@ describe('web app on another site (GitHub Pages)', () => {
       await new Promise((resolve) => srv.close(resolve));
     }
   });
+});
+
+describe('regressions', () => {
+  async function withApp(options, run) {
+    const srv = createServer(createApp({ db: openDatabase(':memory:'), now: () => TODAY, ...options }));
+    await new Promise((resolve) => srv.listen(0, '127.0.0.1', resolve));
+    let session = '';
+    const call = async (path, body) => {
+      const res = await fetch(`http://127.0.0.1:${srv.address().port}/api${path}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'gym-web', Cookie: session },
+        body: JSON.stringify(body),
+      });
+      const set = res.headers.get('set-cookie');
+      if (set) session = set.split(';')[0];
+      const text = await res.text();
+      return { status: res.status, body: text ? JSON.parse(text) : null };
+    };
+    try { await run(call); } finally { srv.closeAllConnections(); srv.close(); }
+  }
+  const setupWithMember = async (call) => {
+    await call('/auth/setup', OWNER);
+    const res = await call('/members', { name: 'A', phone: '9876543210', plan: 'Monthly', fee: 1200, start_date: TODAY });
+    return `/members/${res.body.member.member_id}/payments`;
+  };
+
+  it('does not let sample data replace real members', () => withApp({}, async (call) => {
+    await setupWithMember(call);
+    expect((await call('/admin/sample', {})).status).toBe(409);
+  }));
+
+  it('rejects a UTR used by any earlier payment, not just the last one', () => withApp({}, async (call) => {
+    const path = await setupWithMember(call);
+    const pay = (ref) => call(path, { amount: 1200, mode: 'UPI', ref });
+    expect((await pay('UTR111')).status).toBe(201);
+    expect((await pay('UTR222')).status).toBe(201);
+    expect((await pay('utr111')).status).toBe(409);
+  }));
+
+  it('renews from advance credit with no new money, only while the credit is enough', () => withApp({}, async (call) => {
+    const path = await setupWithMember(call);
+    expect((await call(path, { amount: 2400, mode: 'Cash' })).status).toBe(201);
+    const renewed = await call(path, { amount: 0, mode: 'Cash', ref: 'credit-1' });
+    expect(renewed.status).toBe(201);
+    expect(renewed.body.member).toMatchObject({ payment_status: 'Paid', expiry_date: '2027-02-07' });
+    expect((await call(path, { amount: 0, mode: 'Cash', ref: 'credit-2' })).status).toBe(400);
+  }));
+
+  it('asks for the setup code when one is configured', () => withApp({ setupToken: 'open-sesame' }, async (call) => {
+    expect((await call('/auth/setup', OWNER)).status).toBe(400);
+    expect((await call('/auth/setup', { ...OWNER, setup_token: 'wrong' })).status).toBe(400);
+    expect((await call('/auth/setup', { ...OWNER, setup_token: 'open-sesame' })).status).toBe(201);
+  }));
 });

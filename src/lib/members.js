@@ -157,6 +157,12 @@ export function startsNewCycle(row, today) {
   return !((firstPayment && row.expiry_date >= today) || partial);
 }
 
+// True when extra money paid earlier is enough for the whole next period, so renewing needs no new payment.
+export function coveredByCredit(row, today, discount = 0) {
+  const credit = extraPaid(row);
+  return startsNewCycle(row, today) && credit > 0 && credit >= (Number(row.fee) || 0) - (Number(discount) || 0);
+}
+
 // The most discount allowed on this payment: what would otherwise be owed for the period.
 export function maxDiscount(row, today) {
   if (!startsNewCycle(row, today)) return balanceDue(row);

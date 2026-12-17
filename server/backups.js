@@ -7,6 +7,9 @@ import { fileURLToPath } from 'node:url';
 const volume = process.env.RAILWAY_VOLUME_MOUNT_PATH;
 export const DEFAULT_BACKUP_DIR = process.env.GYM_BACKUP_DIR
   || (volume ? join(volume, 'backups') : fileURLToPath(new URL('./backups/', import.meta.url)));
+// The live database file. The server and the restore script both use this, so they cannot disagree.
+export const DEFAULT_DB_PATH = process.env.GYM_DB_PATH
+  || (volume ? join(volume, 'gym.db') : fileURLToPath(new URL('./data/gym.db', import.meta.url)));
 export const KEEP_BACKUPS = 30;
 const HOUR = 3600 * 1000;
 const NAME = /^gym-.+\.db$/;

@@ -1,0 +1,25 @@
+/* All styles load from here. Keep this order: when two rules clash, the later file wins. */
+@import "./tokens.css";                         /* Colors, spacing, radius, shadows, font. Change the look of the whole app from here. */
+@import "./base.css";                           /* Reset and small helper classes. */
+@import "./layout.css";                         /* Top bar, tabs, page container, notices. */
+@import "./components/buttons.css";             /* All buttons. */
+@import "./components/badges.css";              /* Status pills: Paid, Pending, Expired. */
+@import "./screens/today.css";                  /* The 4 number cards on the Today screen. */
+@import "./components/cards.css";               /* White cards and their headers. */
+@import "./components/tables.css";              /* Member table. */
+@import "./components/toolbar.css";             /* Search box and filter chips. */
+@import "./components/empty.css";               /* "Nothing here yet" states. */
+@import "./components/forms.css";               /* Inputs, labels, errors, segmented control. */
+@import "./components/sheet.css";               /* Side panel / bottom sheet for add member and collect payment. */
+@import "./components/receipt.css";             /* "Payment received" screen. */
+@import "./components/toasts.css";              /* Popup messages. */
+@import "./screens/payments.css";               /* Payments screen. */
+@import "./screens/reminders.css";              /* Reminders screen. */
+@import "./screens/report.css";                 /* Daily report. */
+@import "./screens/settings.css";               /* Settings screen. */
+@import "./responsive.css";                     /* Tablet and phone rules for the files above. */
+@import "./screens/login.css";                  /* Sign-in and first-time setup. */
+@import "./screens/closing-activity.css";       /* Cash closing, UPI QR, activity log. */
+@import "./screens/invoice.css";                /* Invoice, plus phone rules for invoice, closing and activity. */
+@import "./print.css";                          /* What changes when printing an invoice. */
+@import "./screens/monthly-report.css";         /* Monthly report and its charts. */

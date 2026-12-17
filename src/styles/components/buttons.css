@@ -1,0 +1,112 @@
+/* All buttons. */
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: var(--r-ctl);
+  border: 1px solid var(--line-2);
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    background-color 0.18s var(--ease),
+    border-color 0.18s var(--ease),
+    transform 0.12s var(--ease),
+    box-shadow 0.18s var(--ease);
+}
+.btn:hover {
+  background: var(--indigo-50);
+  border-color: var(--indigo-100);
+}
+.btn:active {
+  transform: translateY(1px);
+}
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+  background: var(--surface);
+}
+.btn-sm {
+  min-height: 36px;
+  padding: 0 12px;
+  font-size: 0.9375rem;
+}
+.btn-primary {
+  background: var(--indigo);
+  border-color: var(--indigo);
+  color: #fff;
+}
+.btn-primary:hover {
+  background: var(--indigo-2);
+  border-color: var(--indigo-2);
+}
+.btn-primary:disabled {
+  background: var(--indigo);
+}
+.btn-pay {
+  background: var(--green);
+  border-color: var(--green);
+  color: #fff;
+  box-shadow: 0 6px 16px -8px rgba(18, 183, 106, 0.7);
+}
+.btn-pay:hover {
+  background: #0fa35e;
+  border-color: #0fa35e;
+}
+.btn-pay:disabled {
+  background: var(--green);
+}
+.btn-ghost {
+  background: transparent;
+  border-color: transparent;
+  color: var(--indigo);
+}
+.btn-ghost-danger {
+  background: transparent;
+  border-color: transparent;
+  color: var(--red-ink);
+}
+.btn-ghost-danger:hover {
+  background: var(--red-50);
+  border-color: transparent;
+}
+.btn-danger {
+  background: var(--red-ink);
+  border-color: var(--red-ink);
+  color: #fff;
+}
+.btn-danger:hover {
+  background: #a41e24;
+  border-color: #a41e24;
+}
+.icon-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--r-ctl);
+  border: 0;
+  background: transparent;
+  color: var(--ink-2);
+  cursor: pointer;
+  transition: background-color 0.18s var(--ease);
+}
+.icon-btn:hover {
+  background: var(--indigo-50);
+  color: var(--indigo);
+}
+.icon-btn.on-dark {
+  color: #fff;
+}
+.icon-btn.on-dark:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+}

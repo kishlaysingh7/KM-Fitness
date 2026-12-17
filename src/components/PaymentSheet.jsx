@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { ArrowRight, FileText, MessageCircle, Send } from 'lucide-react';
 import { formatDate, todayISO } from '../lib/dates.js';
 import {
-  amountToCollect, balanceDue, computePayment, discountGiven, extraPaid, formatPhone, formatRupees, maxDiscount, whatsappLink,
+  amountToCollect, balanceDue, computePayment, coveredByCredit, discountGiven, extraPaid, formatPhone, formatRupees, maxDiscount, whatsappLink,
 } from '../lib/members.js';
 import { errorText } from '../lib/api.js';
 import { useAuth } from '../auth.jsx';
@@ -83,7 +83,8 @@ export function PaymentSheet({ open, memberId, onClose, toast }) {
     e.preventDefault();
     if (busy) return;
     if (!member) return setError('Choose the member who paid.');
-    if (!(Number(form.amount) > 0)) return setError('Enter the amount received.');
+    const creditOnly = form.amount !== '' && Number(form.amount) === 0 && coveredByCredit(member, today, discount);
+    if (!(Number(form.amount) > 0) && !creditOnly) return setError('Enter the amount received.');
     if (discount > discountLimit) {
       return setError(isOwner || discountLimit === maxDiscount(member, today)
         ? `The discount cannot be more than ${formatRupees(discountLimit)}.`
@@ -156,7 +157,9 @@ export function PaymentSheet({ open, memberId, onClose, toast }) {
           <span className="spacer" />
           <Button onClick={onClose}>Cancel</Button>
           <Button variant="primary" type="submit" form="pay-form" disabled={busy}>
-            Collect {Number(form.amount) > 0 ? formatRupees(form.amount) : ''}
+            {form.amount !== '' && Number(form.amount) === 0 && member && coveredByCredit(member, today, discount)
+              ? 'Renew using credit'
+              : <>Collect {Number(form.amount) > 0 ? formatRupees(form.amount) : ''}</>}
           </Button>
         </>
       }

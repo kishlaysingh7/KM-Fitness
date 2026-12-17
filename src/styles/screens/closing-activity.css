@@ -1,0 +1,166 @@
+/* Cash closing, UPI QR, activity log. */
+
+/* Money controls */
+.self-start {
+  align-self: flex-start;
+  justify-self: start;
+}
+.lock-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.diff {
+  font-weight: 700;
+  white-space: nowrap;
+}
+.diff.ok {
+  color: var(--green-ink);
+}
+.diff.warn {
+  color: var(--amber-ink);
+}
+.diff.bad {
+  color: var(--red-ink);
+}
+
+.mode-totals {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin: 0 var(--s5) var(--s4);
+  border-radius: var(--r-ctl);
+  background: var(--ground);
+}
+.mode-totals > div {
+  padding: var(--s3) var(--s4);
+}
+.mode-totals > div + div {
+  box-shadow: inset 1px 0 0 var(--line-2);
+}
+.mode-totals dt {
+  font-size: 0.875rem;
+  color: var(--ink-2);
+}
+.mode-totals dd {
+  font-size: 1.375rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.closing-result {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  margin: 0 var(--s5) var(--s4);
+  padding: var(--s3) var(--s4);
+  border-radius: var(--r-ctl);
+  background: var(--green-50);
+  color: var(--ink);
+}
+.closing-result svg {
+  color: var(--green-ink);
+  flex: none;
+}
+.closing-result p {
+  flex: 1;
+}
+.closing .form-error {
+  margin: 0 var(--s5) var(--s4);
+}
+.closing-form {
+  display: grid;
+  grid-template-columns: 220px 1fr auto;
+  gap: var(--s4);
+  align-items: end;
+  padding: 0 var(--s5) var(--s5);
+}
+.closing-history {
+  width: calc(100% - 2 * var(--s5));
+  margin: 0 var(--s5) var(--s5);
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+}
+.closing-history caption {
+  text-align: left;
+  font-weight: 700;
+  padding-bottom: var(--s2);
+}
+.closing-history th {
+  text-align: left;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--ink-3);
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--line);
+}
+.closing-history td {
+  padding: 8px;
+  border-bottom: 1px solid var(--line);
+}
+.closing-history .r {
+  text-align: right;
+}
+
+.upi-qr {
+  display: flex;
+  align-items: center;
+  gap: var(--s4);
+  margin: 0;
+  padding: var(--s3);
+  border: 1px solid var(--line-2);
+  border-radius: var(--r-card);
+}
+.upi-qr img,
+.upi-qr-wait {
+  width: 148px;
+  height: 148px;
+  border-radius: 8px;
+  flex: none;
+}
+.upi-qr-wait {
+  background: var(--ground);
+}
+.upi-qr figcaption {
+  display: grid;
+  gap: 2px;
+  font-size: 0.9375rem;
+  color: var(--ink-2);
+}
+.upi-qr figcaption strong {
+  font-size: 1.5rem;
+  color: var(--ink);
+}
+
+.inline-select {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s2);
+  font-weight: 600;
+  font-size: 0.9375rem;
+}
+.inline-select select {
+  min-height: 40px;
+  padding: 4px 10px;
+  border: 1px solid var(--line-2);
+  border-radius: var(--r-ctl);
+  background: var(--surface);
+}
+.activity li {
+  display: grid;
+  grid-template-columns: 130px auto 1fr auto;
+  gap: var(--s3);
+  align-items: center;
+  padding: var(--s3) var(--s5);
+  border-top: 1px solid var(--line);
+}
+.activity-when {
+  color: var(--ink-3);
+  font-size: 0.875rem;
+}
+.activity-detail {
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.activity-who {
+  font-weight: 600;
+  color: var(--ink-2);
+}

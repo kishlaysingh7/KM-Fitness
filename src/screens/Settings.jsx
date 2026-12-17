@@ -234,7 +234,8 @@ function OwnerSettings() {
           <Button variant="primary" icon={HardDrive} onClick={fullBackup} disabled={backingUp}>{backingUp ? 'Preparing…' : 'Download full backup'}</Button>
           <Button icon={Download} onClick={() => downloadFile(`members-${today}.csv`, toCSV(members))} disabled={!members.length}>Export members CSV</Button>
           <Button icon={Upload} onClick={csv.pick}>Import CSV</Button>
-          <Button icon={RotateCcw} onClick={loadSampleMembers}>Load sample members</Button>
+          <Button icon={RotateCcw} onClick={loadSampleMembers} disabled={members.length > 0}
+            title={members.length ? 'Only available when there are no members, so real data is never replaced.' : undefined}>Load sample members</Button>
           {!confirmClear ? (
             <Button variant="ghost-danger" icon={Trash2} onClick={() => setConfirmClear(true)}>Clear all data</Button>
           ) : (

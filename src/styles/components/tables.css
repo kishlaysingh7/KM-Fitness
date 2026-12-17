@@ -1,0 +1,88 @@
+/* Member table. */
+
+/* Member table */
+.mtable {
+  width: 100%;
+  border-collapse: collapse;
+}
+.mtable th {
+  text-align: left;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--ink-2);
+  padding: var(--s2) var(--s3);
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+}
+.mtable th:first-child,
+.mtable td:first-child {
+  padding-left: var(--s5);
+}
+.mtable th:last-child,
+.mtable td:last-child {
+  padding-right: var(--s5);
+}
+.th-sort {
+  border: 0;
+  background: none;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.th-sort:hover {
+  color: var(--indigo);
+}
+.mtable td {
+  padding: var(--s3);
+  border-bottom: 1px solid var(--line);
+  vertical-align: middle;
+}
+.mtable tbody tr {
+  transition: background-color 0.15s var(--ease);
+}
+.mtable tbody tr:hover {
+  background: #fbfafe;
+}
+.mtable tbody tr:last-child td {
+  border-bottom: 0;
+}
+.c-name strong {
+  display: block;
+  font-weight: 600;
+}
+.sub {
+  display: block;
+  font-size: 0.875rem;
+  color: var(--ink-2);
+}
+.c-plan {
+  white-space: nowrap;
+}
+.c-exp {
+  white-space: nowrap;
+}
+.c-actions {
+  width: 1%;
+}
+.row-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--s2);
+}
+.no-consent {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 12px;
+  color: var(--ink-3);
+  font-size: 0.875rem;
+  font-weight: 600;
+  white-space: nowrap;
+}

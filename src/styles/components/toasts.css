@@ -1,0 +1,42 @@
+/* Popup messages. */
+
+/* Toasts */
+.toasts {
+  position: fixed;
+  z-index: 100;
+  right: var(--s5);
+  bottom: var(--s5);
+  display: grid;
+  gap: var(--s2);
+  width: min(420px, calc(100% - 32px));
+}
+.toast {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  background: var(--indigo-ink);
+  color: #fff;
+  padding: 10px 8px 10px 16px;
+  border-radius: 12px;
+  box-shadow: var(--shadow-lg);
+  animation: rise 0.3s var(--ease);
+  font-weight: 500;
+}
+.toast span {
+  flex: 1;
+}
+.toast .icon-btn {
+  color: var(--on-indigo-2);
+  width: 32px;
+  height: 32px;
+}
+.toast .icon-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+.toast-good {
+  background: #0d5e39;
+}
+.toast-bad {
+  background: #8e1b20;
+}

@@ -1,0 +1,145 @@
+/* Sign-in and first-time setup. */
+
+/* Sign-in: the app's indigo shell and white card, before anyone is signed in */
+.signin {
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--ground);
+}
+.signin-band {
+  background: var(--indigo);
+  color: #fff;
+  padding: var(--s7) var(--s5) 104px;
+  text-align: center;
+}
+.signin-brand {
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  min-height: 1.2em;
+  max-width: 440px;
+  margin: 0 auto;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+.signin-card {
+  width: min(440px, calc(100% - 2 * var(--s5)));
+  margin: -64px auto var(--s7);
+  padding: var(--s6);
+}
+.signin-head {
+  margin-bottom: var(--s5);
+}
+.signin-head:has(+ .signin-detail) {
+  margin-bottom: var(--s3);
+}
+.signin-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+.signin-head .card-sub {
+  margin-top: var(--s1);
+}
+.signin-detail {
+  margin-bottom: var(--s4);
+  font-size: 0.875rem;
+}
+.signin-card .notice {
+  margin-bottom: var(--s5);
+}
+.signin-submit {
+  width: 100%;
+  min-height: 48px;
+  font-size: 1.0625rem;
+  margin-top: var(--s2);
+}
+
+/* Password box with a show/hide button inside it */
+.pw {
+  position: relative;
+  display: grid;
+}
+.field .pw input {
+  padding-right: 48px;
+}
+.pw-toggle {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+}
+.pw-toggle[aria-pressed="true"] {
+  color: var(--indigo);
+  background: var(--indigo-50);
+}
+
+/* Browsers paint autofilled boxes yellow or blue. Hold that colour back so they keep the palette. */
+.field input:-webkit-autofill,
+.field input:-webkit-autofill:focus {
+  transition:
+    background-color 600000s 0s,
+    color 600000s 0s;
+}
+
+/* Loading placeholder with the same shape as the form */
+.skel {
+  background: var(--ground);
+  border-radius: var(--r-ctl);
+}
+.skel-title {
+  height: 30px;
+  width: 58%;
+}
+.skel-line {
+  height: 18px;
+  width: 82%;
+  margin-top: var(--s2);
+}
+.skel-label {
+  height: 16px;
+  width: 28%;
+}
+.skel-input {
+  height: 44px;
+}
+.skel-button {
+  height: 48px;
+  margin-top: var(--s2);
+}
+
+@media (max-width: 760px) {
+  .signin-band {
+    padding: calc(var(--s6) + env(safe-area-inset-top)) var(--s4) 80px;
+  }
+  .signin-brand {
+    font-size: 1.5rem;
+  }
+  .signin-card {
+    width: calc(100% - 2 * var(--s4));
+    margin: -48px auto var(--s6);
+    padding: var(--s5);
+  }
+  .signin-title {
+    font-size: 1.375rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+  }
+  .receipt-tick path {
+    stroke-dashoffset: 0;
+  }
+}

@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { ArrowDown, ArrowUp, BellOff, MessageCircle, Pencil } from 'lucide-react';
 import { formatDate } from '../lib/dates.js';
-import { amountToCollect, balanceDue, extraPaid, formatPhone, formatRupees, hasConsent, isPartPaid } from '../lib/members.js';
+import { amountToCollect, balanceDue, daysLeft, extraPaid, formatPhone, formatRupees, hasConsent, isPartPaid } from '../lib/members.js';
 import { useActions } from '../actions.jsx';
 import { DaysPill, PaymentPill } from './pills.jsx';
 import { Button } from './ui.jsx';
@@ -57,7 +57,7 @@ export function MemberTable({ members, today, defaultSort = { key: 'expiry', dir
             <td className="c-plan" data-exp={formatDate(m.expiry_date)}>{m.plan}<span className="sub num">{formatRupees(m.fee)}</span></td>
             <td className="c-exp num">{formatDate(m.expiry_date)}</td>
             <td className="c-pay">
-              <PaymentPill status={m.payment_status} />
+              <PaymentPill status={m.payment_status} expired={daysLeft(m, today) < 0} />
               {isPartPaid(m) && <span className="sub num">{formatRupees(balanceDue(m))} left</span>}
               {extraPaid(m) > 0 && <span className="sub num">{formatRupees(extraPaid(m))} extra</span>}
             </td>
@@ -73,7 +73,7 @@ export function MemberTable({ members, today, defaultSort = { key: 'expiry', dir
                     <BellOff size={16} aria-hidden="true" /> No consent
                   </span>
                 )}
-                <Button size="sm" variant="primary" onClick={() => openPayment(m.member_id)} aria-label={`Collect ${formatRupees(amountToCollect(m))} from ${m.name}`}>
+                <Button size="sm" variant={(daysLeft(m, today) ?? 1) <= 0 ? 'primary' : undefined} onClick={() => openPayment(m.member_id)} aria-label={`Collect ${formatRupees(amountToCollect(m))} from ${m.name}`}>
                   Collect {formatRupees(amountToCollect(m))}
                 </Button>
                 {showEdit && (

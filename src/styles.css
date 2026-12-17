@@ -313,7 +313,7 @@ textarea {
   background: var(--indigo);
 }
 .btn-pay {
-  background: var(--red);
+  background: var(--green);
   border-color: var(--green);
   color: #fff;
   box-shadow: 0 6px 16px -8px rgba(18, 183, 106, 0.7);

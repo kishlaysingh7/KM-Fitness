@@ -1,0 +1,67 @@
+/* Daily report. */
+
+/* Report */
+.report-figures {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--s4);
+  padding: var(--s3) var(--s5) var(--s5);
+}
+.report-figures dt {
+  color: var(--ink-2);
+  font-size: 0.9375rem;
+}
+.report-figures dd {
+  font-size: 2.25rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+.report-figures dd small {
+  font-size: 1rem;
+  color: var(--ink-3);
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.report-figures .bad dd {
+  color: var(--red-ink);
+}
+.report-figures .warn dd {
+  color: var(--amber-ink);
+}
+.report-text {
+  margin: 0 var(--s5) var(--s5);
+  padding: var(--s4);
+  background: var(--ground);
+  border-radius: var(--r-ctl);
+  font-family: inherit;
+  font-size: 0.9375rem;
+  white-space: pre-wrap;
+  color: var(--ink-2);
+}
+.lists {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+.namelist {
+  padding: var(--s5);
+}
+.namelist + .namelist {
+  box-shadow: inset 1px 0 0 var(--line);
+}
+.namelist h3 {
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: var(--s2);
+}
+.namelist li {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: var(--s2);
+  align-items: center;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--line);
+}
+.namelist li .sub {
+  display: inline;
+}
